@@ -1,0 +1,58 @@
+:root{--navy:#1f3350;--deep:#0c141f;--blanco:#f4f5f7;--gris:#c9ced6;--acero:#8795aa;--acento:#c98a6b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--deep)}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--deep);color:var(--gris);line-height:1.6;overflow-x:hidden}
+h1,h2{font-family:'Bowlby One',Impact,sans-serif;font-weight:400;color:var(--blanco);line-height:1.15}
+h2{font-size:clamp(1.5rem,6vw,2.4rem);margin-bottom:8px}
+img{display:block;width:100%;height:auto}
+section{padding:72px 22px;max-width:960px;margin:0 auto;text-align:center}
+p{max-width:58ch;margin:0 auto 1em}
+.boton{display:inline-block;margin-top:14px;background:var(--blanco);color:var(--navy);font:600 1rem Barlow,sans-serif;text-decoration:none;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;transition:transform .25s ease}
+.boton:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--blanco);outline-offset:4px}
+
+/* Apariciones suaves */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* 1. Portada */
+.portada{background:var(--navy);text-align:center}
+.portada img{max-height:70vh;object-fit:contain}
+.titulo{padding:34px 22px 44px;display:grid;justify-items:center;gap:6px}
+.titulo h1{font-size:clamp(1.8rem,8vw,3.4rem);text-transform:uppercase;color:#d6dae1}
+.titulo p{color:var(--acero);letter-spacing:.08em}
+#campana{margin-top:18px;width:76px;height:76px;border:0;background:none;color:#c7ceda;cursor:pointer;display:grid;place-items:center}
+#campana svg{width:60px;height:60px;fill:currentColor;transform-origin:50% 12%;animation:invita 2.6s ease-in-out infinite}
+#campana.sonando svg{animation:suena .9s ease-in-out 3}
+.tocar{font-size:.85rem;color:var(--acero)}
+@keyframes invita{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes suena{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
+
+/* 2. Fotos */
+.collage{columns:2;column-gap:10px;max-width:960px}
+.collage img{break-inside:avoid;margin-bottom:10px;border-radius:4px}
+@media (min-width:760px){.collage{columns:3}}
+
+/* 3. Texto del PDF */
+.firma{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(1.8rem,7vw,2.6rem);color:var(--acento)}
+
+/* 4. Mensaje central */
+.extranar{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 40%,#18263d,var(--deep) 70%)}
+.extranar h2{font-size:clamp(2rem,9vw,4rem)}
+
+/* 5. Canción */
+.cancion div p{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--blanco)}
+.cancion iframe{width:100%;max-width:520px;margin:24px auto 0;border-radius:12px}
+
+/* 7. Cierre */
+.cierre{position:relative;min-height:90vh;min-height:90svh;max-width:none;padding:0;display:flex;align-items:flex-end;overflow:hidden;text-align:left;color:var(--blanco)}
+.cierre img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 30%}
+.cierre::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,20,31,.2),rgba(12,20,31,.92))}
+.cierre div{position:relative;z-index:1;padding:40px 22px 64px;max-width:640px;margin:0 auto}
+.cierre p{margin:0 0 1em}
+.cierre .grande{font-family:'Bowlby One',Impact,sans-serif;font-size:clamp(1.4rem,6vw,2.2rem);line-height:1.2;color:var(--blanco)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
